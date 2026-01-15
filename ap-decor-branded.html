@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#003366">
+    <title>A P Decor - Factory Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #003366;
+            --navy-dark: #002244;
+            --navy-light: #0055aa;
+            --blue-accent: #4a90e2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --bg-alt: #e9ecef;
+            --text-dark: #1a1a1a;
+            --text-gray: #6c757d;
+            --border-light: #dee2e6;
+            --border-medium: #adb5bd;
+            --shadow-sm: 0 2px 8px rgba(0, 51, 102, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 51, 102, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 51, 102, 0.15);
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header h1 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-white);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            font-weight: 300;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            background: var(--bg-white);
+            border-bottom: 2px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background: var(--navy);
+            border-radius: 2px;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: var(--text-gray);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-light);
+            border-color: var(--navy);
+            color: var(--navy);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: var(--bg-white);
+            border-color: var(--navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .container {
+            padding: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .card-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.875rem;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-dark);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: var(--bg-white);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--bg-white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--bg-white);
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 0.875rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy), var(--blue-accent));
+        }
+
+        .stat-card:hover {
+            border-color: var(--navy);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .stat-value {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .project-card {
+            background: var(--bg-white);
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--navy);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .project-card:active {
+            transform: translateY(-2px);
+        }
+
+        .project-id {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-progress { 
+            background: rgba(74, 144, 226, 0.15); 
+            color: var(--navy-light);
+            border: 1px solid var(--blue-accent);
+        }
+        
+        .status-complete { 
+            background: rgba(16, 185, 129, 0.15); 
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.625rem;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--navy) 0%, var(--border-light) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.875rem;
+            top: 0.5rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-white);
+            border: 3px solid var(--border-medium);
+            z-index: 1;
+        }
+
+        .timeline-item.completed::before {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .timeline-item.completed::after {
+            content: '✓';
+            position: absolute;
+            left: -1.75rem;
+            top: 0.5rem;
+            font-size: 0.7rem;
+            color: white;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .timeline-item.active::before {
+            background: var(--navy);
+            border-color: var(--navy);
+            width: 20px;
+            height: 20px;
+            left: -2.075rem;
+            top: 0.35rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.2);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.2);
+            }
+            50% { 
+                transform: scale(1.15);
+                box-shadow: 0 0 0 8px rgba(0, 51, 102, 0.3);
+            }
+        }
+
+        .timeline-content {
+            background: var(--bg-white);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .timeline-content {
+            background: rgba(0, 51, 102, 0.03);
+            border-color: var(--navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timeline-item.completed .timeline-content {
+            background: rgba(16, 185, 129, 0.02);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .timeline-content h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background: var(--bg-alt);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 1px solid var(--border-light);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy), var(--blue-accent));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px rgba(0, 51, 102, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--bg-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-white), var(--bg-light));
+        }
+
+        .modal-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-alt);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--bg-white);
+            border: none;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            background: var(--navy-dark);
+            transform: scale(1.1);
+        }
+
+        .fab:active {
+            transform: scale(0.95);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--navy);
+            color: var(--bg-white);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="/mnt/user-data/uploads/AP___1_G.png" alt="A P Decor Logo" style="height: 50px; width: auto;">
+            <div>
+                <h1>A P DECOR</h1>
+                <p>Factory Management System</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="projects">Projects</button>
+        <button class="tab-btn" data-tab="inventory">Inventory</button>
+        <button class="tab-btn" data-tab="process">Process Tracker</button>
+        <button class="tab-btn" data-tab="dispatch">Dispatch</button>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="activeCount">0</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pendingCount">0</div>
+                    <div class="stat-label">Pending Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">Completed Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="dispatchCount">0</div>
+                    <div class="stat-label">Ready Dispatch</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Quick Actions</h2>
+                </div>
+                <button class="btn btn-primary btn-block" id="newProjectBtn">+ New Project</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Projects</h2>
+                </div>
+                <div id="recentProjects"></div>
+            </div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div id="projects" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Projects</h2>
+                    <button class="btn btn-primary" id="newProjectBtn2">+ New</button>
+                </div>
+                <div class="project-grid" id="projectsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="inventory" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Stock Inventory</h2>
+                </div>
+                <div id="inventoryList"></div>
+            </div>
+        </div>
+
+        <!-- Process Tracker Tab -->
+        <div id="process" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Select Project</h2>
+                </div>
+                <select class="form-select" id="processSelect">
+                    <option value="">-- Select Project --</option>
+                </select>
+            </div>
+
+            <div class="card" id="timelineCard" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Manufacturing Process</h2>
+                    <span class="status-badge status-progress">In Progress</span>
+                </div>
+                <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.5rem; font-weight: 500;">
+                    Overall Progress: <strong style="color: var(--navy);" id="progressPercent">0%</strong>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </div>
+
+        <!-- Dispatch Tab -->
+        <div id="dispatch" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Ready for Dispatch</h2>
+                </div>
+                <div id="dispatchList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB Button -->
+    <button class="fab" id="fabBtn">+</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- New Project Modal -->
+    <div class="modal" id="newProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">New Project</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label class="form-label">Project ID</label>
+                        <input type="text" class="form-input" id="projectId" placeholder="APD-2026-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Client Name</label>
+                        <input type="text" class="form-input" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Client Phone</label>
+                        <input type="tel" class="form-input" id="clientPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Client Address</label>
+                        <textarea class="form-textarea" id="clientAddress" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Project Type</label>
+                        <select class="form-select" id="projectType" required>
+                            <option value="">Select Type</option>
+                            <option value="kitchen">Kitchen</option>
+                            <option value="wardrobe">Wardrobe</option>
+                            <option value="office">Office Furniture</option>
+                            <option value="bedroom">Bedroom Set</option>
+                            <option value="living">Living Room</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Delivery Date</label>
+                        <input type="date" class="form-input" id="deliveryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-textarea" id="projectNotes" placeholder="Any special requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Stage Modal -->
+    <div class="modal" id="stageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Stage</h3>
+                <button class="modal-close" id="closeStageModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="stageForm">
+                    <input type="hidden" id="stageProjectId">
+                    <input type="hidden" id="stageIndex">
+                    <div class="form-group">
+                        <label class="form-label">Stage</label>
+                        <input type="text" class="form-input" id="stageName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="stageStatus" required>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-textarea" id="stageNotes" placeholder="Add notes about this stage..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">Update Stage</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        let projects = [];
+        let inventory = {
+            'plywood-16mm': { name: 'Plywood 16mm', stock: 50, unit: 'sheets' },
+            'plywood-6mm': { name: 'Plywood 6mm', stock: 30, unit: 'sheets' },
+            'fevicol': { name: 'Fevicol', stock: 25, unit: 'kg' },
+            'edgebanding': { name: 'Edge Banding (Frosty White)', stock: 500, unit: 'm' },
+            'laminate': { name: 'Backside White Laminate', stock: 100, unit: 'sheets' },
+            'heatx': { name: 'HeatX', stock: 15, unit: 'kg' },
+            'minifix': { name: 'Minifix', stock: 2000, unit: 'pieces' }
+        };
+
+        const stages = [
+            { id: 'design', name: 'Design & Finishes' },
+            { id: 'cutsheet', name: 'Cut Sheet Generation' },
+            { id: 'material', name: 'Material Procurement' },
+            { id: 'pressing', name: 'Laminate Pressing' },
+            { id: 'cutting', name: 'Panel Cutting' },
+            { id: 'edgebanding', name: 'Edge Banding' },
+            { id: 'drilling', name: 'Grooving & Boring' },
+            { id: 'packing', name: 'Packing' },
+            { id: 'hardware', name: 'Hardware Ordering' },
+            { id: 'dispatch', name: 'Dispatch' },
+            { id: 'installation', name: 'Installation' },
+            { id: 'completion', name: 'Completion' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            setupEventListeners();
+            updateDashboard();
+        });
+
+        function loadData() {
+            const saved = localStorage.getItem('apDecorProjects');
+            if (saved) {
+                projects = JSON.parse(saved);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('apDecorProjects', JSON.stringify(projects));
+        }
+
+        function setupEventListeners() {
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+
+            // New project buttons
+            document.getElementById('newProjectBtn').addEventListener('click', openNewProject);
+            document.getElementById('newProjectBtn2').addEventListener('click', openNewProject);
+            document.getElementById('fabBtn').addEventListener('click', openNewProject);
+
+            // Modal close
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.getElementById('newProjectModal').classList.remove('active');
+            });
+            document.getElementById('closeStageModal').addEventListener('click', () => {
+                document.getElementById('stageModal').classList.remove('active');
+            });
+
+            // Project form
+            document.getElementById('projectForm').addEventListener('submit', createProject);
+
+            // Stage form
+            document.getElementById('stageForm').addEventListener('submit', updateStage);
+
+            // Process select
+            document.getElementById('processSelect').addEventListener('change', function() {
+                loadTimeline(this.value);
+            });
+        }
+
+        function switchTab(tabName) {
+            // Remove active from all
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Add active to selected
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Load data for tab
+            if (tabName === 'projects') {
+                loadProjects();
+            } else if (tabName === 'inventory') {
+                loadInventory();
+            } else if (tabName === 'process') {
+                loadProcessSelect();
+            } else if (tabName === 'dispatch') {
+                loadDispatch();
+            }
+        }
+
+        function openNewProject() {
+            document.getElementById('newProjectModal').classList.add('active');
+        }
+
+        function createProject(e) {
+            e.preventDefault();
+
+            const project = {
+                id: document.getElementById('projectId').value,
+                clientName: document.getElementById('clientName').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                clientAddress: document.getElementById('clientAddress').value,
+                projectType: document.getElementById('projectType').value,
+                deliveryDate: document.getElementById('deliveryDate').value,
+                notes: document.getElementById('projectNotes').value,
+                createdDate: new Date().toISOString(),
+                status: 'active',
+                currentStage: 0,
+                stages: stages.map((s, i) => ({
+                    ...s,
+                    status: i === 0 ? 'in-progress' : 'pending',
+                    completedDate: null,
+                    notes: ''
+                }))
+            };
+
+            projects.push(project);
+            saveData();
+
+            document.getElementById('newProjectModal').classList.remove('active');
+            document.getElementById('projectForm').reset();
+            
+            showToast('✓ Project created successfully!');
+            updateDashboard();
+            loadProjects();
+        }
+
+        function updateDashboard() {
+            const active = projects.filter(p => p.status === 'active').length;
+            const pending = projects.reduce((sum, p) => {
+                return sum + p.stages.filter(s => s.status === 'pending' || s.status === 'in-progress').length;
+            }, 0);
+            const dispatch = projects.filter(p => p.currentStage >= 9).length;
+
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('completedCount').textContent = 0;
+            document.getElementById('dispatchCount').textContent = dispatch;
+
+            // Recent projects
+            const recent = document.getElementById('recentProjects');
+            if (projects.length === 0) {
+                recent.innerHTML = '<p style="color: var(--text-gray); text-align: center; padding: 1rem;">No projects yet. Create your first project!</p>';
+            } else {
+                recent.innerHTML = projects.slice(-3).reverse().map(p => `
+                    <div style="padding: 1rem 0; border-bottom: 1px solid var(--border-light);">
+                        <div style="font-weight: 600; color: var(--navy);">${p.id} - ${p.clientName}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-gray); margin-top: 0.25rem;">
+                            Current Stage: ${stages[p.currentStage].name}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadProjects() {
+            const grid = document.getElementById('projectsGrid');
+            if (projects.length === 0) {
+                grid.innerHTML = '<p style="color: var(--text-gray); padding: 2rem; text-align: center;">No projects yet. Click "+ New" to create one!</p>';
+                return;
+            }
+
+            grid.innerHTML = projects.map(p => {
+                const progress = Math.round((p.stages.filter(s => s.status === 'completed').length / stages.length) * 100);
+                return `
+                    <div class="project-card">
+                        <div class="project-id">${p.id}</div>
+                        <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--text-dark);">${p.clientName}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-gray); margin-bottom: 0.75rem;">
+                            ${p.projectType} • ${new Date(p.deliveryDate).toLocaleDateString()}
+                        </div>
+                        <span class="status-badge status-${p.status === 'active' ? 'progress' : 'complete'}">
+                            ${p.status}
+                        </span>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--bg-light);">
+                            <div style="font-size: 0.75rem; color: var(--text-gray); margin-bottom: 0.25rem;">Progress: <strong style="color: var(--navy);">${progress}%</strong></div>
+                            <div style="font-size: 0.875rem; color: var(--text-dark);">Current: ${stages[p.currentStage].name}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadInventory() {
+            const list = document.getElementById('inventoryList');
+            list.innerHTML = Object.values(inventory).map(item => `
+                <div style="padding: 1rem 0; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-dark);">${item.name}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-gray);">${item.unit}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--navy); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">${item.stock}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProcessSelect() {
+            const select = document.getElementById('processSelect');
+            select.innerHTML = '<option value="">-- Select Project --</option>' +
+                projects.filter(p => p.status === 'active').map(p =>
+                    `<option value="${p.id}">${p.id} - ${p.clientName}</option>`
+                ).join('');
+        }
+
+        function loadTimeline(projectId) {
+            if (!projectId) {
+                document.getElementById('timelineCard').style.display = 'none';
+                return;
+            }
+
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('timelineCard').style.display = 'block';
+
+            const completed = project.stages.filter(s => s.status === 'completed').length;
+            const progress = Math.round((completed / stages.length) * 100);
+
+            document.getElementById('progressPercent').textContent = progress + '%';
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = project.stages.map((stage, idx) => {
+                const isCompleted = stage.status === 'completed';
+                const isActive = stage.status === 'in-progress';
+                
+                return `
+                    <div class="timeline-item ${isCompleted ? 'completed' : ''} ${isActive ? 'active' : ''}">
+                        <div class="timeline-content">
+                            <h4>${idx + 1}. ${stage.name}</h4>
+                            <div style="font-size: 0.875rem; color: var(--text-gray); margin: 0.5rem 0;">
+                                Status: <strong style="color: ${isCompleted ? 'var(--success)' : isActive ? 'var(--navy)' : 'var(--text-gray)'}">
+                                    ${stage.status.toUpperCase()}
+                                </strong>
+                            </div>
+                            ${stage.completedDate ? `
+                                <div style="font-size: 0.75rem; color: var(--text-gray);">
+                                    ✓ Completed: ${new Date(stage.completedDate).toLocaleString()}
+                                </div>
+                            ` : ''}
+                            ${stage.notes ? `
+                                <div style="margin-top: 0.75rem; padding: 0.75rem; background: var(--bg-light); border-left: 3px solid var(--navy); border-radius: 4px; font-size: 0.875rem;">
+                                    <strong>Notes:</strong> ${stage.notes}
+                                </div>
+                            ` : ''}
+                            ${!isCompleted ? `
+                                <button class="btn btn-${isActive ? 'success' : 'primary'}" style="margin-top: 0.75rem;" 
+                                        onclick="openStageUpdate('${projectId}', ${idx})">
+                                    ${isActive ? '✓ Complete' : '▶ Start'} Stage
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openStageUpdate(projectId, stageIdx) {
+            const project = projects.find(p => p.id === projectId);
+            const stage = project.stages[stageIdx];
+
+            document.getElementById('stageProjectId').value = projectId;
+            document.getElementById('stageIndex').value = stageIdx;
+            document.getElementById('stageName').value = stage.name;
+            document.getElementById('stageStatus').value = stage.status;
+            document.getElementById('stageNotes').value = stage.notes || '';
+
+            document.getElementById('stageModal').classList.add('active');
+        }
+
+        function updateStage(e) {
+            e.preventDefault();
+
+            const projectId = document.getElementById('stageProjectId').value;
+            const stageIdx = parseInt(document.getElementById('stageIndex').value);
+            const status = document.getElementById('stageStatus').value;
+            const notes = document.getElementById('stageNotes').value;
+
+            const project = projects.find(p => p.id === projectId);
+            project.stages[stageIdx].status = status;
+            project.stages[stageIdx].notes = notes;
+
+            if (status === 'completed') {
+                project.stages[stageIdx].completedDate = new Date().toISOString();
+                
+                // Move to next stage
+                if (stageIdx < stages.length - 1) {
+                    project.stages[stageIdx + 1].status = 'in-progress';
+                    project.currentStage = stageIdx + 1;
+                } else {
+                    project.status = 'completed';
+                }
+            } else if (status === 'in-progress') {
+                project.currentStage = stageIdx;
+            }
+
+            saveData();
+            document.getElementById('stageModal').classList.remove('active');
+            
+            showToast('✓ Stage updated successfully!');
+            loadTimeline(projectId);
+            updateDashboard();
+        }
+
+        function loadDispatch() {
+            const list = document.getElementById('dispatchList');
+            const ready = projects.filter(p => p.currentStage >= 9);
+
+            if (ready.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-gray); padding: 2rem; text-align: center;">No projects ready for dispatch yet.</p>';
+                return;
+            }
+
+            list.innerHTML = ready.map(p => `
+                <div style="padding: 1.25rem; border: 2px solid var(--border-light); border-radius: 12px; margin-bottom: 1rem; background: var(--bg-white);">
+                    <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem;">
+                        ${p.id}
+                    </div>
+                    <div style="margin: 0.75rem 0; line-height: 1.6;">
+                        <div style="font-weight: 600; color: var(--text-dark);">${p.clientName}</div>
+                        <div style="color: var(--text-gray); font-size: 0.875rem;">${p.clientPhone}</div>
+                        <div style="color: var(--text-gray); font-size: 0.875rem; margin-top: 0.25rem;">${p.clientAddress}</div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="scheduleDispatch('${p.id}')">
+                        Schedule Porter Delivery
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function scheduleDispatch(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            alert(`📦 Schedule Porter delivery for:\n\n👤 ${project.clientName}\n📞 ${project.clientPhone}\n📍 ${project.clientAddress}`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>
